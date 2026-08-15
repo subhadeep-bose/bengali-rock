@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  /* Warm amber pulled from the artwork's golden-hour stage lighting —
+     used for the seek fill, play button, and the "listening now" dot. */
+  --color-accent: #ff7a3d;
+
+  --animate-spin-vinyl: spin-vinyl 8s linear infinite;
+  --animate-blink: blink 1s step-end infinite;
+}
+
+@keyframes spin-vinyl {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: #050505;
+}
+
+/* Background scene — landscape by default, swapped for a separately
+   composed portrait frame on tall viewports. See public/bg/README.md. */
+.hero-bg {
+  background-image: url("/bg/scene-wide.png");
+}
+
+@media (orientation: portrait) {
+  .hero-bg {
+    background-image: url("/bg/scene-tall.png");
+  }
+}
